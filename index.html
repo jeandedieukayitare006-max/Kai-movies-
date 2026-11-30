@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kai Movies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 16px;background:#10192b;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:bold;color:#9cff43}
+.logo span{color:#fff}
+header button,.btn{border:0;background:#9cff43;color:#101510;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+nav{padding:12px;display:flex;gap:16px;overflow:auto;background:#111a2b}
+nav button{background:none;border:0;color:#fff;font-weight:bold;white-space:nowrap;cursor:pointer}
+nav button:hover{color:#9cff43}
+.hero{padding:35px 20px;background:linear-gradient(120deg,#192b48,#060912);min-height:260px}
+.hero h1{font-size:34px;margin:0 0 10px}
+.hero p{color:#c4cada;max-width:420px}
+.hero .btn{display:inline-block;margin-top:10px}
+.search{padding:15px}
+.search input{width:100%;padding:14px;border:1px solid #34445f;border-radius:10px;background:#111a2b;color:white;font-size:16px}
+.section{padding:10px 15px 25px}
+.section h2{font-size:21px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#121c2e;border-radius:12px;overflow:hidden}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:23px;font-weight:bold;background:linear-gradient(145deg,#334c76,#101725)}
+.poster.p2{background:linear-gradient(145deg,#754b83,#191329)}
+.poster.p3{background:linear-gradient(145deg,#9c6034,#20150e)}
+.poster.p4{background:linear-gradient(145deg,#286c68,#0d211e)}
+.poster.p5{background:linear-gradient(145deg,#824646,#201313)}
+.poster.p6{background:linear-gradient(145deg,#4a5b91,#14192c)}
+.info{padding:11px}
+.info h3{margin:0 0 7px;font-size:16px}
+.info p{margin:0;color:#adb9cb;font-size:13px}
+.actions{display:flex;gap:6px;margin-top:10px}
+.actions button{flex:1;padding:9px 5px;border:0;border-radius:7px;cursor:pointer;font-size:12px;font-weight:bold}
+.details{background:#293b59;color:white}
+.watch{background:#9cff43;color:#101510}
+#watchlist{display:none}
+.empty{color:#a9b4c7;padding:15px 0}
+footer{text-align:center;padding:30px 15px;color:#8b9ab3;background:#101827}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;overflow:auto;padding:20px}
+.modalbox{max-width:500px;margin:35px auto;background:#111a2b;border-radius:14px;padding:18px}
+.modalbox h2{margin-top:0}
+.modalbox input,.modalbox textarea{width:100%;margin:8px 0;padding:12px;border-radius:8px;background:#080d18;color:white;border:1px solid #394b68}
+.modalbox textarea{min-height:90px}
+.close{float:right;background:#29374e;color:white;border:0;padding:8px;border-radius:6px}
+.comment{padding:10px;border-bottom:1px solid #29374e;overflow-wrap:anywhere}
+@media(min-width:650px){.movies{grid-template-columns:repeat(3,1fr)}.poster{height:250px}.hero{padding:55px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KAI <span>MOVIES</span></div>
+<button onclick="showWatchlist()">My List ♡</button>
+</header>
+
+<nav>
+<button onclick="filterMovies('All')">Home</button>
+<button onclick="filterMovies('Action')">Action</button>
+<button onclick="filterMovies('Drama')">Drama</button>
+<button onclick="filterMovies('Comedy')">Comedy</button>
+<button onclick="filterMovies('Adventure')">Adventure</button>
+</nav>
+
+<section class="hero">
+<h1>Welcome to Kai Movies</h1>
+<p>Discover movies, explore stories, and find your next favourite film.</p>
+<button class="btn" onclick="filterMovies('All')">Explore Movies</button>
+</section>
+
+<div class="search">
+<input id="search" placeholder="🔍 Search movies..." oninput="searchMovies()">
+</div>
+
+<section class="section">
+<h2 id="heading">Featured Movies</h2>
+<div class="movies" id="movies"></div>
+<div id="empty" class="empty" style="display:none">No movies found.</div>
+</section>
+
+<footer>
+<p>© 2026 Kai Movies</p>
+<p>Discover • Explore • Enjoy</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal()">✕ Close</button>
+<div id="modalcontent"></div>
+</div>
+</div>
+
+<script>
+const movieData=[
+{id:1,title:"Shadow Mission",genre:"Action",year:2026,desc:"A mysterious mission changes everything when a brave hero uncovers a hidden secret.",poster:"p1"},
+{id:2,title:"The Last Promise",genre:"Drama",year:2025,desc:"Two friends struggle to keep their promise through life's unexpected challenges.",poster:"p2"},
+{id:3,title:"Crazy Weekend",genre:"Comedy",year:2025,desc:"A weekend trip turns into a hilarious adventure that nobody planned.",poster:"p3"},
+{id:4,title:"Lost Kingdom",genre:"Adventure",year:2026,desc:"An explorer discovers an ancient kingdom and a secret that could change history.",poster:"p4"},
+{id:5,title:"Silent Streets",genre:"Drama",year:2024,desc:"A small town faces a difficult truth as a new visitor arrives.",poster:"p5"},
+{id:6,title:"Beyond the Stars",genre:"Adventure",year:2026,desc:"A group of explorers travel beyond the known world to seek a new beginning.",poster:"p6"}
+];
+
+let currentCategory="All";
+let listOnly=false;
+
+function getSaved(){
+try{return JSON.parse(localStorage.getItem("kaiWatchlist")||"[]")}
+catch(e){return []}
+}
+
+function saveList(list){
+localStorage.setItem("kaiWatchlist",JSON.stringify(list))
+}
+
+function render(items){
+const container=document.getElementById("movies");
+container.innerHTML="";
+document.getElementById("empty").style.display=items.length?"none":"block";
+items.forEach(m=>{
+const saved=getSaved().includes(m.id);
+container.innerHTML+=`
+<div class="card">
+<div class="poster ${m.poster}">${m.title}</div>
+<div class="info">
+<h3>${m.title}</h3>
+<p>${m.genre} • ${m.year}</p>
+<div class="actions">
+<button class="details" onclick="showDetails(${m.id})">Details</button>
+<button class="watch" onclick="addList(${m.id})">${saved?"♥ Saved":"♡ Watchlist"}</button>
+</div>
+</div>`;
+});
+}
+
+function filterMovies(category){
+currentCategory=category;
+listOnly=false;
+document.getElementById("heading").textContent=category==="All"?"Featured Movies":category+" Movies";
+searchMovies();
+}
+
+function searchMovies(){
+let q=document.getElementById("search").value.toLowerCase();
+let items=movieData.filter(m=>
+(currentCategory==="All"||m.genre===currentCategory)&&
+(m.title.toLowerCase().includes(q)||m.genre.toLowerCase().includes(q))
+);
+if(listOnly)items=items.filter(m=>getSaved().includes(m.id));
+render(items);
+}
+
+function addList(id){
+let list=getSaved();
+if(list.includes(id)){list=list.filter(x=>x!==id)}
+else{list.push(id)}
+saveList(list);
+searchMovies();
+}
+
+function showWatchlist(){
+listOnly=true;
+currentCategory="All";
+document.getElementById("heading").textContent="My Watchlist";
+searchMovies();
+document.getElementById("heading").scrollIntoView({behavior:"smooth"});
+}
+
+function showDetails(id){
+let m=movieData.find(x=>x.id===id);
+let comments=JSON.parse(localStorage.getItem("kaiComments_"+id)||"[]");
+document.getElementById("modalcontent").innerHTML=`
+<h2>${m.title}</h2>
+<p>${m.genre} • ${m.year}</p>
+<p>${m.desc}</p>
+<hr>
+<h3>Comments</h3>
+<div>${comments.map(c=>`<div class="comment"><b>${escapeText(c.name)}</b><br>${escapeText(c.text)}</div>`).join("")||"No comments yet."}</div>
+<h3>Leave a comment</h3>
+<input id="cname" placeholder="Your name">
+<textarea id="ctext" placeholder="Write your comment..."></textarea>
+<button class="btn" onclick="addComment(${id})">Post Comment</button>
+`;
+document.getElementById("modal").style.display="block";
+}
+
+function addComment(id){
+let name=document.getElementById("cname").value.trim();
+let text=document.getElementById("ctext").value.trim();
+if(!name||!text){alert("Enter your name and comment.");return}
+let comments=JSON.parse(localStorage.getItem("kaiComments_"+id)||"[]");
+comments.push({name,text});
+localStorage.setItem("kaiComments_"+id,JSON.stringify(comments));
+showDetails(id);
+}
+
+function escapeText(s){
+return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+render(movieData);
+</script>
+</body>
+  </html>
+  
