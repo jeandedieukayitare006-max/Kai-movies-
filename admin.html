@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kai Movies Admin</title>
+<style>
+:root{--green:#a5f347;--bg:#0a0b0e;--panel:#15171c;--muted:#9298a3;--border:#282b31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:900}.logo span{color:var(--green)}
+header a{color:var(--green);text-decoration:none;font-size:13px}
+main{max-width:1100px;margin:auto;padding:20px}
+h1{font-size:25px;margin-bottom:5px}
+.sub{color:var(--muted);font-size:14px;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px}
+.card small{color:var(--muted)}
+.number{font-size:28px;font-weight:bold;margin-top:10px;color:var(--green)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}
+.tabs button{background:#202228;border:1px solid var(--border);color:white;padding:12px 15px;border-radius:9px;white-space:nowrap}
+.tabs button.active{background:var(--green);color:#111;border-color:var(--green);font-weight:bold}
+.panel h2{font-size:19px;margin-top:0}
+label{display:block;margin:14px 0 7px;font-size:13px;color:#d5d7dc}
+input,textarea,select{width:100%;background:#0d0e12;color:white;border:1px solid #343740;border-radius:8px;padding:12px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.primary{background:var(--green);color:#111;font-weight:bold;border:0;padding:13px 16px;border-radius:9px;width:100%;margin-top:15px}
+.movie{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.movie img{width:58px;height:75px;object-fit:cover;border-radius:7px;background:#25272c}
+.movie .info{flex:1;min-width:0}
+.movie .info strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
+.movie .info small{color:var(--muted)}
+.del{background:#372025;color:#ff8b9b;border:0;padding:9px;border-radius:7px}
+.hide{display:none}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}main{padding:28px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KAI <span>MOVIES</span> <small style="font-size:11px;color:#999">ADMIN</small></div>
+<a href="index.html">← View Website</a>
+</header>
+<main>
+<h1>Admin Dashboard</h1>
+<p class="sub">Manage your movie website</p>
+
+<div class="cards">
+<div class="card"><small>Movies in this device</small><div class="number" id="total">0</div></div>
+<div class="card"><small>Categories</small><div class="number" id="categories">0</div></div>
+<div class="card"><small>Watch links added</small><div class="number" id="watchCount">0</div></div>
+<div class="card"><small>Download links added</small><div class="number" id="downloadCount">0</div></div>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('add',this)">＋ Add Movie</button>
+<button onclick="showTab('manage',this)">🎬 Manage Movies</button>
+<button onclick="showTab('settings',this)">⚙ Settings</button>
+</div>
+
+<section class="panel" id="add">
+<h2>Add a Movie</h2>
+<form id="movieForm">
+<label>Movie title *</label>
+<input id="title" required placeholder="Enter movie title">
+<label>Category *</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Action</option><option>Drama</option><option>Comedy</option>
+<option>Adventure</option><option>Sci-Fi</option><option>Horror</option>
+<option>Romance</option><option>Thriller</option><option>Animation</option>
+</select>
+<label>Release year</label>
+<input id="year" type="number" placeholder="2026">
+<label>Poster image URL</label>
+<input id="poster" type="url" placeholder="https://...">
+<label>Description</label>
+<textarea id="description" placeholder="Write movie description..."></textarea>
+<label>Watch link</label>
+<input id="watch" type="url" placeholder="https://...">
+<label>Download link</label>
+<input id="download" type="url" placeholder="https://...">
+<label>Trailer link (YouTube)</label>
+<input id="trailer" type="url" placeholder="https://youtube.com/...">
+<button class="primary" type="submit">Save Movie</button>
+</form>
+</section>
+
+<section class="panel hide" id="manage">
+<h2>Movies on this device</h2>
+<div id="movieList"></div>
+</section>
+
+<section class="panel hide" id="settings">
+<h2>Website Settings</h2>
+<p class="note">Settings saved here are only saved in this browser on this device. They are not yet connected to the public website.</p>
+<label>Contact email</label>
+<input id="email" placeholder="Email address">
+<label>WhatsApp link</label>
+<input id="whatsapp" placeholder="https://wa.me/...">
+<label>Instagram link</label>
+<input id="instagram" placeholder="https://instagram.com/...">
+<label>TikTok link</label>
+<input id="tiktok" placeholder="https://tiktok.com/...">
+<label>YouTube link</label>
+<input id="youtube" placeholder="https://youtube.com/...">
+<button class="primary" onclick="saveSettings()">Save Settings</button>
+</section>
+<p class="note">Demo dashboard: movies and settings are stored locally in this browser. This page is not yet protected by administrator authentication and is not connected to the live website database.</p>
+</main>
+<footer>KAI MOVIES ADMIN · 2026</footer>
+<script>
+const KEY="kai_movies_admin_demo_v1";
+function getMovies(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function setMovies(m){localStorage.setItem(KEY,JSON.stringify(m))}
+function showTab(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));
+document.getElementById(id).classList.remove("hide");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+function refresh(){
+const m=getMovies();
+document.getElementById("total").textContent=m.length;
+document.getElementById("categories").textContent=new Set(m.map(x=>x.category)).size;
+document.getElementById("watchCount").textContent=m.filter(x=>x.watch).length;
+document.getElementById("downloadCount").textContent=m.filter(x=>x.download).length;
+document.getElementById("movieList").innerHTML=m.length?m.map((x,i)=>`
+<div class="movie">
+<img src="${esc(x.poster||"")}" onerror="this.style.opacity='.15'">
+<div class="info"><strong>${esc(x.title)}</strong><small>${esc(x.category)} · ${esc(x.year||"")}</small></div>
+<button class="del" onclick="removeMovie(${i})">Delete</button>
+</div>`).join(""):"<p class='note'>No movies added yet.</p>";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("movieForm").addEventListener("submit",function(e){
+e.preventDefault();
+const movie={
+title:title.value.trim(),category:category.value,year:year.value,
+poster:poster.value.trim(),description:description.value.trim(),
+watch:watch.value.trim(),download:download.value.trim(),trailer:trailer.value.trim()
+};
+const m=getMovies();m.unshift(movie);setMovies(m);this.reset();refresh();
+alert("Movie saved on this device!");
+});
+function removeMovie(i){if(confirm("Delete this movie?")){const m=getMovies();m.splice(i,1);setMovies(m);refresh()}}
+function saveSettings(){
+const s={email:email.value,whatsapp:whatsapp.value,instagram:instagram.value,tiktok:tiktok.value,youtube:youtube.value};
+localStorage.setItem("kai_admin_settings_demo",JSON.stringify(s));
+alert("Settings saved on this device!");
+}
+try{
+const s=JSON.parse(localStorage.getItem("kai_admin_settings_demo")||"{}");
+email.value=s.email||"";whatsapp.value=s.whatsapp||"";
+instagram.value=s.instagram||"";tiktok.value=s.tiktok||"";youtube.value=s.youtube||"";
+}catch(e){}
+refresh();
+</script>
+</body>
+</html>
