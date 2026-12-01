@@ -3,286 +3,448 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kai Movies | Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kai Movies Admin</title>
 <style>
-:root{--lime:#a5f347;--bg:#090a0d;--panel:#15171b;--line:#292c32;--muted:#9ca3ad}
+:root{--lime:#a5f347;--bg:#090b0e;--panel:#14171c;--line:#292e35;--muted:#9ca6b2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{background:#101216;border-bottom:1px solid var(--line);padding:16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:20px;font-weight:900}.logo span{color:var(--lime)}
+body{margin:0;background:var(--bg);color:#f5f7f9;font-family:Arial,sans-serif}
+header{padding:15px;border-bottom:1px solid var(--line);background:#101318;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:20px}.logo span{color:var(--lime)}
 header a{color:var(--lime);text-decoration:none;font-size:13px}
-main{max-width:1050px;margin:auto;padding:18px}
-h1{font-size:25px;margin-bottom:5px}
-.muted{color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
-.stat,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;color:var(--lime);font-size:26px;margin-top:10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0}
-.tabs button{white-space:nowrap;background:#202228;color:#ddd;border:1px solid var(--line);border-radius:9px;padding:11px 14px}
+main{max-width:1050px;margin:auto;padding:16px}
+h1{font-size:24px;margin:5px 0}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.notice{padding:12px;background:#27231a;border:1px solid #54472b;color:#f2d78c;border-radius:10px;font-size:12px;line-height:1.6;margin:15px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}
+.stat small{color:var(--muted)}.stat strong{display:block;color:var(--lime);font-size:25px;margin-top:8px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}
+.tabs button{white-space:nowrap;background:#22262c;color:#fff;border:1px solid var(--line);padding:11px;border-radius:8px}
 .tabs button.active{background:var(--lime);color:#111;font-weight:bold}
-.box h2{font-size:19px;margin-top:0}
-label{display:block;margin:13px 0 6px;font-size:13px;color:#ddd}
-input,select,textarea{width:100%;background:#0c0d10;border:1px solid #35383f;border-radius:8px;padding:12px;color:white;font-size:15px}
-textarea{min-height:90px}
-.btn{padding:12px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.primary{background:var(--lime);color:#111;width:100%;margin-top:14px}
-.secondary{background:#25282d;color:white}
-.danger{background:#42232a;color:#ff9baa}
 .section{display:none}.section.active{display:block}
-.movieRow,.adminRow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
-.movieRow img{width:55px;height:72px;object-fit:cover;border-radius:6px}
-.rowInfo{flex:1;min-width:0;overflow-wrap:anywhere}
-.rowInfo small{display:block;color:var(--muted);margin-top:5px}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.notice{padding:12px;border:1px solid #454036;background:#25221a;color:#f2d58c;border-radius:9px;font-size:12px;line-height:1.6;margin-bottom:15px}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+.panel h2{font-size:19px;margin-top:0}
+label{display:block;font-size:13px;margin:13px 0 6px}
+input,select,textarea{width:100%;background:#0c0f13;border:1px solid #343b43;border-radius:8px;padding:12px;color:#fff;font-size:15px}
+textarea{min-height:85px}
+input[type=file]{padding:9px}
+.btn{border:0;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer}
+.primary{background:var(--lime);color:#111;width:100%;margin-top:14px}
+.secondary{background:#29313b;color:#fff}
+.danger{background:#48232a;color:#ffabb5}
+.movie{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.poster{width:58px;height:78px;object-fit:cover;border-radius:6px;background:#242830}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+.info small{display:block;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.actions button{padding:8px;font-size:12px}
+.preview{width:100%;max-width:180px;max-height:230px;object-fit:contain;border-radius:8px;background:#080a0c;margin-top:10px}
+.previewVideo{width:100%;max-height:240px;margin-top:10px;border-radius:8px;background:#000}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}main{padding:25px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">KAI <span>MOVIES</span> <small style="font-size:11px;color:#999">ADMIN</small></div>
+<div class="logo">KAI <span>MOVIES</span> <small style="color:#aaa;font-size:11px">ADMIN</small></div>
 <a href="index.html">← Website</a>
 </header>
+
 <main>
 <h1>Admin Dashboard</h1>
-<p class="muted">Manage your Kai Movies website</p>
+<p class="muted">Manage movies and your local dashboard.</p>
 
 <div class="notice">
-DEMO VERSION: Movies, demo admins and settings are saved in this browser only. This is not secure admin authentication and is not yet connected to the public website.
+DEMO / LOCAL MODE: Movie files, posters and settings are stored in this browser only. They are not uploaded to your public website. This page is not protected by real administrator authentication.
 </div>
 
 <div class="stats">
-<div class="stat"><small>Movies</small><strong id="statMovies">0</strong></div>
-<div class="stat"><small>Categories</small><strong id="statCats">0</strong></div>
-<div class="stat"><small>Watch links</small><strong id="statWatch">0</strong></div>
-<div class="stat"><small>Download links</small><strong id="statDownload">0</strong></div>
+<div class="stat"><small>Total Movies</small><strong id="totalMovies">0</strong></div>
+<div class="stat"><small>Categories</small><strong id="totalCats">0</strong></div>
+<div class="stat"><small>Watch links</small><strong id="totalWatch">0</strong></div>
+<div class="stat"><small>Download links</small><strong id="totalDownload">0</strong></div>
 </div>
 
 <div class="tabs">
-<button class="active" onclick="tab('overview',this)">Overview</button>
-<button onclick="tab('movies',this)">Movies</button>
-<button onclick="tab('add',this)">+ Add Movie</button>
-<button onclick="tab('admins',this)">Admin Management</button>
-<button onclick="tab('settings',this)">Settings</button>
+<button class="active" data-tab="overview">Overview</button>
+<button data-tab="movies">Movies</button>
+<button data-tab="add">Add Movie</button>
+<button data-tab="admins">Admin Management</button>
+<button data-tab="settings">Settings</button>
 </div>
 
 <section id="overview" class="section active">
-<div class="box">
-<h2>Welcome, Owner 👑</h2>
-<p class="muted">Use the menu above to manage your movie information, demo administrator list and website settings.</p>
-<h3>Quick Actions</h3>
-<button class="btn primary" onclick="tabById('add')">＋ Add New Movie</button>
-<button class="btn secondary" style="width:100%;margin-top:10px" onclick="tabById('movies')">🎬 Manage Movies</button>
-<button class="btn secondary" style="width:100%;margin-top:10px" onclick="tabById('admins')">🛡 Manage Admins</button>
+<div class="panel">
+<h2>Welcome to Kai Movies Admin 🎬</h2>
+<p class="muted">Use the tabs to add, edit, watch or download your local movie files.</p>
+<button class="btn primary" onclick="openTab('add')">＋ Add Movie</button>
+<button class="btn secondary" style="width:100%;margin-top:9px" onclick="openTab('movies')">Manage Movies</button>
 </div>
 </section>
 
 <section id="movies" class="section">
-<div class="box">
-<h2>Movie Management</h2>
+<div class="panel">
+<h2>Movie Library</h2>
+<input id="movieSearch" placeholder="Search movies..." oninput="renderMovies()">
 <div id="movieList"></div>
 </div>
 </section>
 
 <section id="add" class="section">
-<div class="box">
-<h2 id="formTitle">Add Movie</h2>
+<div class="panel">
+<h2 id="formHeading">Add Movie</h2>
 <form id="movieForm">
-<input type="hidden" id="editIndex" value="-1">
-<label>Movie title *</label>
-<input id="mTitle" required placeholder="Movie title">
+<input type="hidden" id="editId">
+
+<label>Movie Title *</label>
+<input id="title" required placeholder="Movie title">
+
 <label>Category *</label>
-<select id="mCategory" required>
-<option value="">Choose category</option>
+<select id="category" required>
+<option value="">Select category</option>
 <option>Action</option><option>Drama</option><option>Comedy</option>
 <option>Adventure</option><option>Sci-Fi</option><option>Horror</option>
 <option>Romance</option><option>Thriller</option><option>Animation</option>
 <option>Documentary</option><option>Other</option>
 </select>
-<label>Release year</label>
-<input id="mYear" type="number" placeholder="2026">
-<label>Poster URL</label>
-<input id="mPoster" type="url" placeholder="https://...">
-<label>Description</label>
-<textarea id="mDescription" placeholder="Movie description"></textarea>
-<label>Watch URL</label>
-<input id="mWatch" type="url" placeholder="https://...">
-<label>Download URL</label>
-<input id="mDownload" type="url" placeholder="https://...">
-<label>Trailer URL</label>
-<input id="mTrailer" type="url" placeholder="https://youtube.com/...">
-<button class="btn primary" type="submit">Save Movie</button>
-<button class="btn secondary" type="button" style="width:100%;margin-top:8px" onclick="resetForm()">Clear Form</button>
+
+<label>Release Year</label>
+<input id="year" type="number" placeholder="2026">
+
+<label>Choose Poster from Phone</label>
+<input id="posterFile" type="file" accept="image/*">
+<img id="posterPreview" class="preview" style="display:none" alt="Poster preview">
+<label>Or use Poster URL</label>
+<input id="posterUrl" type="url" placeholder="https://...">
+
+<label>Choose Movie / Video from Phone</label>
+<input id="videoFile" type="file" accept="video/*">
+<video id="videoPreview" class="previewVideo" controls style="display:none"></video>
+<label>Or use Watch URL</label>
+<input id="watchUrl" type="url" placeholder="https://...">
+
+<label>Download URL (optional)</label>
+<input id="downloadUrl" type="url" placeholder="https://...">
+
+<label>Description *</label>
+<textarea id="description" required placeholder="Movie description..."></textarea>
+
+<button class="btn primary" type="submit" id="saveBtn">Save Movie</button>
+<button class="btn secondary" type="button" onclick="resetForm()" style="width:100%;margin-top:9px">Reset Form</button>
 </form>
 </div>
 </section>
 
 <section id="admins" class="section">
-<div class="box">
-<h2>Admin Management</h2>
-<p class="muted">Manage the demo admin list. This does not grant real login access yet.</p>
-<label>Admin email</label>
+<div class="panel">
+<h2>Admin Management (Demo)</h2>
+<p class="muted">This list is not a real access-control system and does not grant website access.</p>
+<label>Admin Email</label>
 <input id="adminEmail" type="email" placeholder="admin@example.com">
 <label>Role</label>
 <select id="adminRole"><option>Admin</option><option>Editor</option></select>
-<button class="btn primary" onclick="addAdmin()">＋ Add Admin</button>
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-<h3>Administrators</h3>
+<button class="btn primary" onclick="addAdmin()">Add Admin</button>
+<h3>Demo Admins</h3>
 <div id="adminList"></div>
 </div>
 </section>
 
 <section id="settings" class="section">
-<div class="box">
-<h2>Website Settings</h2>
-<label>Contact Email</label><input id="sEmail" type="email" placeholder="your@email.com">
-<label>WhatsApp Link</label><input id="sWhatsapp" placeholder="https://wa.me/">
-<label>Instagram Link</label><input id="sInstagram" placeholder="https://instagram.com/">
-<label>TikTok Link</label><input id="sTikTok" placeholder="https://tiktok.com/">
-<label>YouTube Link</label><input id="sYouTube" placeholder="https://youtube.com/">
-<label>Facebook Link</label><input id="sFacebook" placeholder="https://facebook.com/">
-<label>WhatsApp Channel</label><input id="sChannel" placeholder="Channel link">
+<div class="panel">
+<h2>Website Settings (Local Demo)</h2>
+<p class="muted">These settings are stored on this device only.</p>
+<label>Email</label><input id="sEmail" type="email">
+<label>WhatsApp</label><input id="sWhatsapp" placeholder="WhatsApp URL">
+<label>Instagram</label><input id="sInstagram" placeholder="Instagram URL">
+<label>TikTok</label><input id="sTikTok" placeholder="TikTok URL">
+<label>YouTube</label><input id="sYouTube" placeholder="YouTube URL">
+<label>Facebook</label><input id="sFacebook" placeholder="Facebook URL">
+<label>WhatsApp Channel</label><input id="sChannel" placeholder="Channel URL">
 <button class="btn primary" onclick="saveSettings()">Save Settings</button>
 </div>
 </section>
 </main>
-<footer>KAI MOVIES ADMIN · 2026</footer>
-<script>
-const MOVIE_KEY="kai_admin_movies_final_demo";
-const ADMIN_KEY="kai_admin_users_final_demo";
-const SETTINGS_KEY="kai_admin_settings_final_demo";
+<footer>KAI MOVIES ADMIN · LOCAL DEMO</footer>
 
-function load(key,def){
- try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(def))}
- catch(e){return def}
+<script>
+const DB_NAME="KaiMoviesLocalDB";
+const STORE="movies";
+const ADMIN_KEY="kai_admin_demo_list_v2";
+const SETTINGS_KEY="kai_admin_settings_v2";
+let posterChosen=null;
+let videoChosen=null;
+let posterPreviewUrl=null;
+let videoPreviewUrl=null;
+
+function dbOpen(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+  request.onupgradeneeded=()=>request.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
 }
-function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
-function movies(){return load(MOVIE_KEY,[])}
-function admins(){return load(ADMIN_KEY,[])}
-function tab(id,button){
- document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
- if(button)button.classList.add("active");
+async function dbAll(){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction(STORE,"readonly").objectStore(STORE).getAll();
+  req.onsuccess=()=>resolve(req.result||[]);
+  req.onerror=()=>reject(req.error);
+ });
 }
-function tabById(id){
- const btn=[...document.querySelectorAll(".tabs button")].find(b=>b.getAttribute("onclick").includes("'"+id+"'"));
- tab(id,btn);
+async function dbSave(movie){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,"readwrite");
+  const req=tx.objectStore(STORE).put(movie);
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
 }
-function safe(s){
+async function dbDelete(id){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction(STORE,"readwrite").objectStore(STORE).delete(id);
+  req.onsuccess=()=>resolve();
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function dbGet(id){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction(STORE,"readonly").objectStore(STORE).get(Number(id));
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+function el(id){return document.getElementById(id)}
+function escapeHtml(s){
  return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function render(){
- const data=movies();
- document.getElementById("statMovies").textContent=data.length;
- document.getElementById("statCats").textContent=new Set(data.map(x=>x.category)).size;
- document.getElementById("statWatch").textContent=data.filter(x=>x.watch).length;
- document.getElementById("statDownload").textContent=data.filter(x=>x.download).length;
- document.getElementById("movieList").innerHTML=data.length?data.map((m,i)=>`
- <div class="movieRow">
- <img src="${safe(m.poster)}" onerror="this.style.display='none'">
- <div class="rowInfo"><b>${safe(m.title)}</b><small>${safe(m.category)} · ${safe(m.year)}</small></div>
- <div class="actions">
- <button class="btn secondary" onclick="editMovie(${i})">Edit</button>
- <button class="btn danger" onclick="deleteMovie(${i})">Delete</button>
- </div></div>`).join(""):"<p class='muted'>No movies added yet.</p>";
- renderAdmins();
+function openTab(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ el(id).classList.add("active");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+ if(id==="movies")renderMovies();
+ if(id==="admins")renderAdmins();
 }
-document.getElementById("movieForm").addEventListener("submit",e=>{
- e.preventDefault();
- const index=Number(document.getElementById("editIndex").value);
- const item={
- title:document.getElementById("mTitle").value.trim(),
- category:document.getElementById("mCategory").value,
- year:document.getElementById("mYear").value,
- poster:document.getElementById("mPoster").value.trim(),
- description:document.getElementById("mDescription").value.trim(),
- watch:document.getElementById("mWatch").value.trim(),
- download:document.getElementById("mDownload").value.trim(),
- trailer:document.getElementById("mTrailer").value.trim()
- };
- const list=movies();
- if(index>=0){list[index]=item}else{list.unshift(item)}
- save(MOVIE_KEY,list);resetForm();render();tabById("movies");
- alert(index>=0?"Movie updated (local demo).":"Movie saved (local demo).");
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+
+el("posterFile").addEventListener("change",()=>{
+ const f=el("posterFile").files[0];
+ if(!f)return;
+ posterChosen=f;
+ if(posterPreviewUrl)URL.revokeObjectURL(posterPreviewUrl);
+ posterPreviewUrl=URL.createObjectURL(f);
+ el("posterPreview").src=posterPreviewUrl;
+ el("posterPreview").style.display="block";
+ el("posterUrl").value="";
 });
-function editMovie(i){
- const m=movies()[i];if(!m)return;
- document.getElementById("editIndex").value=i;
- document.getElementById("mTitle").value=m.title||"";
- document.getElementById("mCategory").value=m.category||"";
- document.getElementById("mYear").value=m.year||"";
- document.getElementById("mPoster").value=m.poster||"";
- document.getElementById("mDescription").value=m.description||"";
- document.getElementById("mWatch").value=m.watch||"";
- document.getElementById("mDownload").value=m.download||"";
- document.getElementById("mTrailer").value=m.trailer||"";
- document.getElementById("formTitle").textContent="Edit Movie";
- tabById("add");
- window.scrollTo({top:0,behavior:"smooth"});
+el("posterUrl").addEventListener("input",()=>{
+ if(el("posterUrl").value.trim()){
+  posterChosen=null;
+  el("posterFile").value="";
+  el("posterPreview").src=el("posterUrl").value.trim();
+  el("posterPreview").style.display="block";
+ }
+});
+el("videoFile").addEventListener("change",()=>{
+ const f=el("videoFile").files[0];
+ if(!f)return;
+ videoChosen=f;
+ if(videoPreviewUrl)URL.revokeObjectURL(videoPreviewUrl);
+ videoPreviewUrl=URL.createObjectURL(f);
+ el("videoPreview").src=videoPreviewUrl;
+ el("videoPreview").style.display="block";
+ el("watchUrl").value="";
+});
+el("watchUrl").addEventListener("input",()=>{
+ if(el("watchUrl").value.trim()){
+  videoChosen=null;
+  el("videoFile").value="";
+  el("videoPreview").removeAttribute("src");
+  el("videoPreview").style.display="none";
+ }
+});
+
+function readFileAsDataURL(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(file);
+ });
 }
-function deleteMovie(i){
- if(!confirm("Delete this movie from the demo list?"))return;
- const list=movies();list.splice(i,1);save(MOVIE_KEY,list);render();
+el("movieForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  const id=el("editId").value;
+  let old=id?await dbGet(id):null;
+  let poster=old?.poster||"";
+  let posterBlob=old?.posterBlob||null;
+  let videoBlob=old?.videoBlob||null;
+  let videoName=old?.videoName||"";
+
+  if(posterChosen){
+   poster=await readFileAsDataURL(posterChosen);
+   posterBlob=null;
+  }else if(el("posterUrl").value.trim()){
+   poster=el("posterUrl").value.trim();
+   posterBlob=null;
+  }
+  if(videoChosen){
+   videoBlob=videoChosen;
+   videoName=videoChosen.name;
+  }else if(el("watchUrl").value.trim()){
+   videoBlob=null;
+   videoName="";
+  }
+
+  const movie={
+   id:old?.id,
+   title:el("title").value.trim(),
+   category:el("category").value,
+   year:el("year").value,
+   description:el("description").value.trim(),
+   poster,posterBlob,
+   videoBlob,videoName,
+   watchUrl:el("watchUrl").value.trim(),
+   downloadUrl:el("downloadUrl").value.trim(),
+   updatedAt:Date.now()
+  };
+  await dbSave(movie);
+  resetForm();
+  await refreshStats();
+  await renderMovies();
+  openTab("movies");
+  alert("Movie saved in this browser!");
+ }catch(err){
+  alert("Could not save. Your browser may be out of storage. "+err);
+ }
+});
+async function refreshStats(){
+ const m=await dbAll();
+ el("totalMovies").textContent=m.length;
+ el("totalCats").textContent=new Set(m.map(x=>x.category)).size;
+ el("totalWatch").textContent=m.filter(x=>x.videoBlob||x.watchUrl).length;
+ el("totalDownload").textContent=m.filter(x=>x.videoBlob||x.downloadUrl).length;
+}
+async function renderMovies(){
+ const m=await dbAll();
+ const q=(el("movieSearch")?.value||"").toLowerCase();
+ const filtered=m.filter(x=>(x.title+" "+x.category).toLowerCase().includes(q));
+ el("movieList").innerHTML=filtered.length?filtered.map(x=>`
+ <div class="movie">
+ <img class="poster" src="${escapeHtml(x.poster||"")}" alt="" onerror="this.style.visibility='hidden'">
+ <div class="info"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.category)} · ${escapeHtml(x.year||"")}</small></div>
+ <div class="actions">
+ <button class="btn secondary" onclick="watchMovie(${x.id})">Watch</button>
+ <button class="btn secondary" onclick="downloadMovie(${x.id})">Download</button>
+ <button class="btn secondary" onclick="editMovie(${x.id})">Edit</button>
+ <button class="btn danger" onclick="deleteMovie(${x.id})">Delete</button>
+ </div>
+ </div>`).join(""):"<p class='muted'>No movies found.</p>";
+}
+async function watchMovie(id){
+ const m=await dbGet(id);
+ if(!m)return;
+ if(m.videoBlob){
+  const url=URL.createObjectURL(m.videoBlob);
+  const w=window.open("");
+  if(!w){alert("Allow pop-ups to watch video.");URL.revokeObjectURL(url);return}
+  w.document.write(`<title>${escapeHtml(m.title)}</title><body style="margin:0;background:#000;color:white;font-family:Arial"><h3 style="padding:12px">${escapeHtml(m.title)}</h3><video controls autoplay style="width:100%" src="${url}"></video></body>`);
+ }else if(m.watchUrl){
+  window.open(m.watchUrl,"_blank","noopener");
+ }else alert("No video file or Watch URL added.");
+}
+async function downloadMovie(id){
+ const m=await dbGet(id);
+ if(!m)return;
+ let url="",name="";
+ if(m.videoBlob){url=URL.createObjectURL(m.videoBlob);name=m.videoName||m.title+".mp4"}
+ else if(m.downloadUrl){url=m.downloadUrl;name=m.title}
+ else if(m.watchUrl){url=m.watchUrl;name=m.title}
+ else{alert("No download file or URL added.");return}
+ const a=document.createElement("a");a.href=url;a.download=name;a.target="_blank";document.body.appendChild(a);a.click();a.remove();
+ if(m.videoBlob)setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+async function editMovie(id){
+ const m=await dbGet(id);
+ if(!m)return;
+ el("editId").value=m.id;
+ el("title").value=m.title||"";
+ el("category").value=m.category||"";
+ el("year").value=m.year||"";
+ el("description").value=m.description||"";
+ el("posterUrl").value=(typeof m.poster==="string"&&m.poster.startsWith("http"))?m.poster:"";
+ el("watchUrl").value=m.watchUrl||"";
+ el("downloadUrl").value=m.downloadUrl||"";
+ el("formHeading").textContent="Edit Movie";
+ el("saveBtn").textContent="Update Movie";
+ if(m.poster){
+  el("posterPreview").src=m.poster;
+  el("posterPreview").style.display="block";
+ }
+ if(m.videoBlob){
+  if(videoPreviewUrl)URL.revokeObjectURL(videoPreviewUrl);
+  videoPreviewUrl=URL.createObjectURL(m.videoBlob);
+  el("videoPreview").src=videoPreviewUrl;
+  el("videoPreview").style.display="block";
+ }
+ posterChosen=null;videoChosen=null;
+ el("posterFile").value="";el("videoFile").value="";
+ openTab("add");window.scrollTo({top:0,behavior:"smooth"});
+}
+async function deleteMovie(id){
+ if(!confirm("Delete this movie?"))return;
+ await dbDelete(id);await refreshStats();await renderMovies();
 }
 function resetForm(){
- document.getElementById("movieForm").reset();
- document.getElementById("editIndex").value=-1;
- document.getElementById("formTitle").textContent="Add Movie";
+ el("movieForm").reset();el("editId").value="";
+ el("formHeading").textContent="Add Movie";el("saveBtn").textContent="Save Movie";
+ posterChosen=null;videoChosen=null;
+ el("posterPreview").style.display="none";el("videoPreview").style.display="none";
+ el("posterPreview").removeAttribute("src");el("videoPreview").removeAttribute("src");
+ if(posterPreviewUrl)URL.revokeObjectURL(posterPreviewUrl);
+ if(videoPreviewUrl)URL.revokeObjectURL(videoPreviewUrl);
+ posterPreviewUrl=null;videoPreviewUrl=null;
 }
+function readAdmins(){try{return JSON.parse(localStorage.getItem(ADMIN_KEY)||"[]")}catch(e){return []}}
+function saveAdmins(a){localStorage.setItem(ADMIN_KEY,JSON.stringify(a))}
 function addAdmin(){
- const email=document.getElementById("adminEmail").value.trim().toLowerCase();
- const role=document.getElementById("adminRole").value;
- if(!email){alert("Enter an email address.");return}
- const list=admins();
- if(list.some(a=>a.email===email)){alert("This email is already in the list.");return}
- list.push({email,role});
- save(ADMIN_KEY,list);
- document.getElementById("adminEmail").value="";
- renderAdmins();
- alert("Added to demo admin list. No real access was granted.");
+ const email=el("adminEmail").value.trim().toLowerCase(),role=el("adminRole").value;
+ if(!email){alert("Enter an email.");return}
+ const list=readAdmins();
+ if(list.some(a=>a.email===email)){alert("Email already added.");return}
+ list.push({email,role});saveAdmins(list);el("adminEmail").value="";renderAdmins();
+ alert("Added to local demo list only. No real access granted.");
 }
 function removeAdmin(i){
- if(!confirm("Remove this email from the demo list?"))return;
- const list=admins();list.splice(i,1);save(ADMIN_KEY,list);renderAdmins();
+ if(!confirm("Remove this demo admin?"))return;
+ const a=readAdmins();a.splice(i,1);saveAdmins(a);renderAdmins();
 }
 function renderAdmins(){
- const list=admins();
- document.getElementById("adminList").innerHTML=list.length?list.map((a,i)=>`
- <div class="adminRow">
- <div class="rowInfo"><b>${safe(a.email)}</b><small>Role: ${safe(a.role)}</small></div>
- <button class="btn danger" onclick="removeAdmin(${i})">Remove</button>
- </div>`).join(""):"<p class='muted'>No demo admins added.</p>";
+ const a=readAdmins();
+ el("adminList").innerHTML=a.length?a.map((x,i)=>`
+ <div class="movie"><div class="info"><b>${escapeHtml(x.email)}</b><small>${escapeHtml(x.role)}</small></div><button class="btn danger" onclick="removeAdmin(${i})">Remove</button></div>`).join(""):"<p class='muted'>No demo admins.</p>";
 }
+const SETTINGS_KEY="kai_admin_settings_v2";
 function saveSettings(){
- const s={
- email:document.getElementById("sEmail").value.trim(),
- whatsapp:document.getElementById("sWhatsapp").value.trim(),
- instagram:document.getElementById("sInstagram").value.trim(),
- tiktok:document.getElementById("sTikTok").value.trim(),
- youtube:document.getElementById("sYouTube").value.trim(),
- facebook:document.getElementById("sFacebook").value.trim(),
- channel:document.getElementById("sChannel").value.trim()
- };
- save(SETTINGS_KEY,s);
- alert("Settings saved in this browser only.");
+ const s={};
+ ["sEmail","sWhatsapp","sInstagram","sTikTok","sYouTube","sFacebook","sChannel"].forEach(k=>s[k]=el(k).value.trim());
+ localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));alert("Settings saved locally.");
 }
 function loadSettings(){
- const s=load(SETTINGS_KEY,{});
- document.getElementById("sEmail").value=s.email||"";
- document.getElementById("sWhatsapp").value=s.whatsapp||"";
- document.getElementById("sInstagram").value=s.instagram||"";
- document.getElementById("sTikTok").value=s.tiktok||"";
- document.getElementById("sYouTube").value=s.youtube||"";
- document.getElementById("sFacebook").value=s.facebook||"";
- document.getElementById("sChannel").value=s.channel||"";
+ try{
+  const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");
+  Object.keys(s).forEach(k=>{if(el(k))el(k).value=s[k]||""});
+ }catch(e){}
 }
 loadSettings();
-render();
+refreshStats();
+renderMovies();
+renderAdmins();
 </script>
 </body>
-                                                                           </html>
-  
+ </html>
+ 
