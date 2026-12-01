@@ -4,160 +4,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kai Movies Admin</title>
+<title>Kai Movies | Admin</title>
 <style>
-:root{--green:#a5f347;--bg:#0a0b0e;--panel:#15171c;--muted:#9298a3;--border:#282b31}
+:root{--lime:#a5f347;--bg:#090a0d;--panel:#15171b;--line:#292c32;--muted:#9ca3ad}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:21px;font-weight:900}.logo span{color:var(--green)}
-header a{color:var(--green);text-decoration:none;font-size:13px}
-main{max-width:1100px;margin:auto;padding:20px}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{background:#101216;border-bottom:1px solid var(--line);padding:16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900}.logo span{color:var(--lime)}
+header a{color:var(--lime);text-decoration:none;font-size:13px}
+main{max-width:1050px;margin:auto;padding:18px}
 h1{font-size:25px;margin-bottom:5px}
-.sub{color:var(--muted);font-size:14px;margin-top:0}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
-.card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px}
-.card small{color:var(--muted)}
-.number{font-size:28px;font-weight:bold;margin-top:10px;color:var(--green)}
-.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}
-.tabs button{background:#202228;border:1px solid var(--border);color:white;padding:12px 15px;border-radius:9px;white-space:nowrap}
-.tabs button.active{background:var(--green);color:#111;border-color:var(--green);font-weight:bold}
-.panel h2{font-size:19px;margin-top:0}
-label{display:block;margin:14px 0 7px;font-size:13px;color:#d5d7dc}
-input,textarea,select{width:100%;background:#0d0e12;color:white;border:1px solid #343740;border-radius:8px;padding:12px;font-size:15px}
-textarea{min-height:90px;resize:vertical}
-.primary{background:var(--green);color:#111;font-weight:bold;border:0;padding:13px 16px;border-radius:9px;width:100%;margin-top:15px}
-.movie{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
-.movie img{width:58px;height:75px;object-fit:cover;border-radius:7px;background:#25272c}
-.movie .info{flex:1;min-width:0}
-.movie .info strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}
-.movie .info small{color:var(--muted)}
-.del{background:#372025;color:#ff8b9b;border:0;padding:9px;border-radius:7px}
-.hide{display:none}
-.note{font-size:12px;color:var(--muted);line-height:1.6}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}main{padding:28px}}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+.stat,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;color:var(--lime);font-size:26px;margin-top:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0}
+.tabs button{white-space:nowrap;background:#202228;color:#ddd;border:1px solid var(--line);border-radius:9px;padding:11px 14px}
+.tabs button.active{background:var(--lime);color:#111;font-weight:bold}
+.box h2{font-size:19px;margin-top:0}
+label{display:block;margin:13px 0 6px;font-size:13px;color:#ddd}
+input,select,textarea{width:100%;background:#0c0d10;border:1px solid #35383f;border-radius:8px;padding:12px;color:white;font-size:15px}
+textarea{min-height:90px}
+.btn{padding:12px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.primary{background:var(--lime);color:#111;width:100%;margin-top:14px}
+.secondary{background:#25282d;color:white}
+.danger{background:#42232a;color:#ff9baa}
+.section{display:none}.section.active{display:block}
+.movieRow,.adminRow{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.movieRow img{width:55px;height:72px;object-fit:cover;border-radius:6px}
+.rowInfo{flex:1;min-width:0;overflow-wrap:anywhere}
+.rowInfo small{display:block;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.notice{padding:12px;border:1px solid #454036;background:#25221a;color:#f2d58c;border-radius:9px;font-size:12px;line-height:1.6;margin-bottom:15px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}main{padding:25px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">KAI <span>MOVIES</span> <small style="font-size:11px;color:#999">ADMIN</small></div>
-<a href="index.html">← View Website</a>
+<a href="index.html">← Website</a>
 </header>
 <main>
 <h1>Admin Dashboard</h1>
-<p class="sub">Manage your movie website</p>
+<p class="muted">Manage your Kai Movies website</p>
 
-<div class="cards">
-<div class="card"><small>Movies in this device</small><div class="number" id="total">0</div></div>
-<div class="card"><small>Categories</small><div class="number" id="categories">0</div></div>
-<div class="card"><small>Watch links added</small><div class="number" id="watchCount">0</div></div>
-<div class="card"><small>Download links added</small><div class="number" id="downloadCount">0</div></div>
+<div class="notice">
+DEMO VERSION: Movies, demo admins and settings are saved in this browser only. This is not secure admin authentication and is not yet connected to the public website.
+</div>
+
+<div class="stats">
+<div class="stat"><small>Movies</small><strong id="statMovies">0</strong></div>
+<div class="stat"><small>Categories</small><strong id="statCats">0</strong></div>
+<div class="stat"><small>Watch links</small><strong id="statWatch">0</strong></div>
+<div class="stat"><small>Download links</small><strong id="statDownload">0</strong></div>
 </div>
 
 <div class="tabs">
-<button class="active" onclick="showTab('add',this)">＋ Add Movie</button>
-<button onclick="showTab('manage',this)">🎬 Manage Movies</button>
-<button onclick="showTab('settings',this)">⚙ Settings</button>
+<button class="active" onclick="tab('overview',this)">Overview</button>
+<button onclick="tab('movies',this)">Movies</button>
+<button onclick="tab('add',this)">+ Add Movie</button>
+<button onclick="tab('admins',this)">Admin Management</button>
+<button onclick="tab('settings',this)">Settings</button>
 </div>
 
-<section class="panel" id="add">
-<h2>Add a Movie</h2>
+<section id="overview" class="section active">
+<div class="box">
+<h2>Welcome, Owner 👑</h2>
+<p class="muted">Use the menu above to manage your movie information, demo administrator list and website settings.</p>
+<h3>Quick Actions</h3>
+<button class="btn primary" onclick="tabById('add')">＋ Add New Movie</button>
+<button class="btn secondary" style="width:100%;margin-top:10px" onclick="tabById('movies')">🎬 Manage Movies</button>
+<button class="btn secondary" style="width:100%;margin-top:10px" onclick="tabById('admins')">🛡 Manage Admins</button>
+</div>
+</section>
+
+<section id="movies" class="section">
+<div class="box">
+<h2>Movie Management</h2>
+<div id="movieList"></div>
+</div>
+</section>
+
+<section id="add" class="section">
+<div class="box">
+<h2 id="formTitle">Add Movie</h2>
 <form id="movieForm">
+<input type="hidden" id="editIndex" value="-1">
 <label>Movie title *</label>
-<input id="title" required placeholder="Enter movie title">
+<input id="mTitle" required placeholder="Movie title">
 <label>Category *</label>
-<select id="category" required>
-<option value="">Select category</option>
+<select id="mCategory" required>
+<option value="">Choose category</option>
 <option>Action</option><option>Drama</option><option>Comedy</option>
 <option>Adventure</option><option>Sci-Fi</option><option>Horror</option>
 <option>Romance</option><option>Thriller</option><option>Animation</option>
+<option>Documentary</option><option>Other</option>
 </select>
 <label>Release year</label>
-<input id="year" type="number" placeholder="2026">
-<label>Poster image URL</label>
-<input id="poster" type="url" placeholder="https://...">
+<input id="mYear" type="number" placeholder="2026">
+<label>Poster URL</label>
+<input id="mPoster" type="url" placeholder="https://...">
 <label>Description</label>
-<textarea id="description" placeholder="Write movie description..."></textarea>
-<label>Watch link</label>
-<input id="watch" type="url" placeholder="https://...">
-<label>Download link</label>
-<input id="download" type="url" placeholder="https://...">
-<label>Trailer link (YouTube)</label>
-<input id="trailer" type="url" placeholder="https://youtube.com/...">
-<button class="primary" type="submit">Save Movie</button>
+<textarea id="mDescription" placeholder="Movie description"></textarea>
+<label>Watch URL</label>
+<input id="mWatch" type="url" placeholder="https://...">
+<label>Download URL</label>
+<input id="mDownload" type="url" placeholder="https://...">
+<label>Trailer URL</label>
+<input id="mTrailer" type="url" placeholder="https://youtube.com/...">
+<button class="btn primary" type="submit">Save Movie</button>
+<button class="btn secondary" type="button" style="width:100%;margin-top:8px" onclick="resetForm()">Clear Form</button>
 </form>
+</div>
 </section>
 
-<section class="panel hide" id="manage">
-<h2>Movies on this device</h2>
-<div id="movieList"></div>
+<section id="admins" class="section">
+<div class="box">
+<h2>Admin Management</h2>
+<p class="muted">Manage the demo admin list. This does not grant real login access yet.</p>
+<label>Admin email</label>
+<input id="adminEmail" type="email" placeholder="admin@example.com">
+<label>Role</label>
+<select id="adminRole"><option>Admin</option><option>Editor</option></select>
+<button class="btn primary" onclick="addAdmin()">＋ Add Admin</button>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h3>Administrators</h3>
+<div id="adminList"></div>
+</div>
 </section>
 
-<section class="panel hide" id="settings">
+<section id="settings" class="section">
+<div class="box">
 <h2>Website Settings</h2>
-<p class="note">Settings saved here are only saved in this browser on this device. They are not yet connected to the public website.</p>
-<label>Contact email</label>
-<input id="email" placeholder="Email address">
-<label>WhatsApp link</label>
-<input id="whatsapp" placeholder="https://wa.me/...">
-<label>Instagram link</label>
-<input id="instagram" placeholder="https://instagram.com/...">
-<label>TikTok link</label>
-<input id="tiktok" placeholder="https://tiktok.com/...">
-<label>YouTube link</label>
-<input id="youtube" placeholder="https://youtube.com/...">
-<button class="primary" onclick="saveSettings()">Save Settings</button>
+<label>Contact Email</label><input id="sEmail" type="email" placeholder="your@email.com">
+<label>WhatsApp Link</label><input id="sWhatsapp" placeholder="https://wa.me/">
+<label>Instagram Link</label><input id="sInstagram" placeholder="https://instagram.com/">
+<label>TikTok Link</label><input id="sTikTok" placeholder="https://tiktok.com/">
+<label>YouTube Link</label><input id="sYouTube" placeholder="https://youtube.com/">
+<label>Facebook Link</label><input id="sFacebook" placeholder="https://facebook.com/">
+<label>WhatsApp Channel</label><input id="sChannel" placeholder="Channel link">
+<button class="btn primary" onclick="saveSettings()">Save Settings</button>
+</div>
 </section>
-<p class="note">Demo dashboard: movies and settings are stored locally in this browser. This page is not yet protected by administrator authentication and is not connected to the live website database.</p>
 </main>
 <footer>KAI MOVIES ADMIN · 2026</footer>
 <script>
-const KEY="kai_movies_admin_demo_v1";
-function getMovies(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-function setMovies(m){localStorage.setItem(KEY,JSON.stringify(m))}
-function showTab(id,btn){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));
-document.getElementById(id).classList.remove("hide");
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+const MOVIE_KEY="kai_admin_movies_final_demo";
+const ADMIN_KEY="kai_admin_users_final_demo";
+const SETTINGS_KEY="kai_admin_settings_final_demo";
+
+function load(key,def){
+ try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(def))}
+ catch(e){return def}
 }
-function refresh(){
-const m=getMovies();
-document.getElementById("total").textContent=m.length;
-document.getElementById("categories").textContent=new Set(m.map(x=>x.category)).size;
-document.getElementById("watchCount").textContent=m.filter(x=>x.watch).length;
-document.getElementById("downloadCount").textContent=m.filter(x=>x.download).length;
-document.getElementById("movieList").innerHTML=m.length?m.map((x,i)=>`
-<div class="movie">
-<img src="${esc(x.poster||"")}" onerror="this.style.opacity='.15'">
-<div class="info"><strong>${esc(x.title)}</strong><small>${esc(x.category)} · ${esc(x.year||"")}</small></div>
-<button class="del" onclick="removeMovie(${i})">Delete</button>
-</div>`).join(""):"<p class='note'>No movies added yet.</p>";
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function movies(){return load(MOVIE_KEY,[])}
+function admins(){return load(ADMIN_KEY,[])}
+function tab(id,button){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("movieForm").addEventListener("submit",function(e){
-e.preventDefault();
-const movie={
-title:title.value.trim(),category:category.value,year:year.value,
-poster:poster.value.trim(),description:description.value.trim(),
-watch:watch.value.trim(),download:download.value.trim(),trailer:trailer.value.trim()
-};
-const m=getMovies();m.unshift(movie);setMovies(m);this.reset();refresh();
-alert("Movie saved on this device!");
+function tabById(id){
+ const btn=[...document.querySelectorAll(".tabs button")].find(b=>b.getAttribute("onclick").includes("'"+id+"'"));
+ tab(id,btn);
+}
+function safe(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function render(){
+ const data=movies();
+ document.getElementById("statMovies").textContent=data.length;
+ document.getElementById("statCats").textContent=new Set(data.map(x=>x.category)).size;
+ document.getElementById("statWatch").textContent=data.filter(x=>x.watch).length;
+ document.getElementById("statDownload").textContent=data.filter(x=>x.download).length;
+ document.getElementById("movieList").innerHTML=data.length?data.map((m,i)=>`
+ <div class="movieRow">
+ <img src="${safe(m.poster)}" onerror="this.style.display='none'">
+ <div class="rowInfo"><b>${safe(m.title)}</b><small>${safe(m.category)} · ${safe(m.year)}</small></div>
+ <div class="actions">
+ <button class="btn secondary" onclick="editMovie(${i})">Edit</button>
+ <button class="btn danger" onclick="deleteMovie(${i})">Delete</button>
+ </div></div>`).join(""):"<p class='muted'>No movies added yet.</p>";
+ renderAdmins();
+}
+document.getElementById("movieForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const index=Number(document.getElementById("editIndex").value);
+ const item={
+ title:document.getElementById("mTitle").value.trim(),
+ category:document.getElementById("mCategory").value,
+ year:document.getElementById("mYear").value,
+ poster:document.getElementById("mPoster").value.trim(),
+ description:document.getElementById("mDescription").value.trim(),
+ watch:document.getElementById("mWatch").value.trim(),
+ download:document.getElementById("mDownload").value.trim(),
+ trailer:document.getElementById("mTrailer").value.trim()
+ };
+ const list=movies();
+ if(index>=0){list[index]=item}else{list.unshift(item)}
+ save(MOVIE_KEY,list);resetForm();render();tabById("movies");
+ alert(index>=0?"Movie updated (local demo).":"Movie saved (local demo).");
 });
-function removeMovie(i){if(confirm("Delete this movie?")){const m=getMovies();m.splice(i,1);setMovies(m);refresh()}}
-function saveSettings(){
-const s={email:email.value,whatsapp:whatsapp.value,instagram:instagram.value,tiktok:tiktok.value,youtube:youtube.value};
-localStorage.setItem("kai_admin_settings_demo",JSON.stringify(s));
-alert("Settings saved on this device!");
+function editMovie(i){
+ const m=movies()[i];if(!m)return;
+ document.getElementById("editIndex").value=i;
+ document.getElementById("mTitle").value=m.title||"";
+ document.getElementById("mCategory").value=m.category||"";
+ document.getElementById("mYear").value=m.year||"";
+ document.getElementById("mPoster").value=m.poster||"";
+ document.getElementById("mDescription").value=m.description||"";
+ document.getElementById("mWatch").value=m.watch||"";
+ document.getElementById("mDownload").value=m.download||"";
+ document.getElementById("mTrailer").value=m.trailer||"";
+ document.getElementById("formTitle").textContent="Edit Movie";
+ tabById("add");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-try{
-const s=JSON.parse(localStorage.getItem("kai_admin_settings_demo")||"{}");
-email.value=s.email||"";whatsapp.value=s.whatsapp||"";
-instagram.value=s.instagram||"";tiktok.value=s.tiktok||"";youtube.value=s.youtube||"";
-}catch(e){}
-refresh();
+function deleteMovie(i){
+ if(!confirm("Delete this movie from the demo list?"))return;
+ const list=movies();list.splice(i,1);save(MOVIE_KEY,list);render();
+}
+function resetForm(){
+ document.getElementById("movieForm").reset();
+ document.getElementById("editIndex").value=-1;
+ document.getElementById("formTitle").textContent="Add Movie";
+}
+function addAdmin(){
+ const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+ const role=document.getElementById("adminRole").value;
+ if(!email){alert("Enter an email address.");return}
+ const list=admins();
+ if(list.some(a=>a.email===email)){alert("This email is already in the list.");return}
+ list.push({email,role});
+ save(ADMIN_KEY,list);
+ document.getElementById("adminEmail").value="";
+ renderAdmins();
+ alert("Added to demo admin list. No real access was granted.");
+}
+function removeAdmin(i){
+ if(!confirm("Remove this email from the demo list?"))return;
+ const list=admins();list.splice(i,1);save(ADMIN_KEY,list);renderAdmins();
+}
+function renderAdmins(){
+ const list=admins();
+ document.getElementById("adminList").innerHTML=list.length?list.map((a,i)=>`
+ <div class="adminRow">
+ <div class="rowInfo"><b>${safe(a.email)}</b><small>Role: ${safe(a.role)}</small></div>
+ <button class="btn danger" onclick="removeAdmin(${i})">Remove</button>
+ </div>`).join(""):"<p class='muted'>No demo admins added.</p>";
+}
+function saveSettings(){
+ const s={
+ email:document.getElementById("sEmail").value.trim(),
+ whatsapp:document.getElementById("sWhatsapp").value.trim(),
+ instagram:document.getElementById("sInstagram").value.trim(),
+ tiktok:document.getElementById("sTikTok").value.trim(),
+ youtube:document.getElementById("sYouTube").value.trim(),
+ facebook:document.getElementById("sFacebook").value.trim(),
+ channel:document.getElementById("sChannel").value.trim()
+ };
+ save(SETTINGS_KEY,s);
+ alert("Settings saved in this browser only.");
+}
+function loadSettings(){
+ const s=load(SETTINGS_KEY,{});
+ document.getElementById("sEmail").value=s.email||"";
+ document.getElementById("sWhatsapp").value=s.whatsapp||"";
+ document.getElementById("sInstagram").value=s.instagram||"";
+ document.getElementById("sTikTok").value=s.tiktok||"";
+ document.getElementById("sYouTube").value=s.youtube||"";
+ document.getElementById("sFacebook").value=s.facebook||"";
+ document.getElementById("sChannel").value=s.channel||"";
+}
+loadSettings();
+render();
 </script>
 </body>
-</html>
+                                                                           </html>
+  
